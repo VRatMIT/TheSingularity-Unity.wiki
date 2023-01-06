@@ -4,6 +4,8 @@ The `SingularityManager` is the most important component exposed to you in the s
 
 It's a monobehavior script, which means you can add it to a Unity GameObject as you would any other Unity script.
 
+## UnityEvents
+
 It exposes three UnityEvents:
 * `onConnected()`, called when the SingularityManager successfully connects to a device.
 * `onMessageRecieved(string message)`, called when the headset receives a message from a connected Bluetooth device
@@ -11,10 +13,25 @@ It exposes three UnityEvents:
 
 You can connect these UnityEvents to call methods in your own scripts through the inspector.
 
+## Public Methods
+
 The `SingularityManager` has X public methods:
+* `public List<DeviceSignature> GetPairedDevices()`
 * `public void ConnectToDevice(DeviceSignature sig)`
 * `public void sendMessage(string message, DeviceSignature sig)`
 * `public void DisconnectDevice(DeviceSignature sig)`
 * `public void DisconnectAll()`
-* `public List<DeviceSignature> GetPairedDevices()`
+
+### Method: `List<DeviceSignature> GetPairedDevices()`
+Returns a `List` of all the [`DeviceSignatures`](https://github.com/VRatMIT/TheSingularity-Unity/wiki/DeviceSignature-Struct) that are paired (but not necessarily connected) to the VR headset. Useful if you are trying to make a GUI to choose a device to connect to.  
+Arguments: None.  
+
+### Method `void ConnectToDevice(DeviceSignature sig)`
+Attempts a connection with the device specified. If succeeds, will invoke `onConnected()` and start listening for messages. If fails, will invoke `onError(string errorMessage)`.
+  
+Arguments: 
+* [`DeviceSignature`](https://github.com/VRatMIT/TheSingularity-Unity/blob/main/UnityResources/Singularity/SingularityManager.cs) sig: the signature of the device you want to connect to.
+
+
+
 
