@@ -104,23 +104,23 @@ List<DeviceSignature> pairedDevices = mySingularityManager.GetPairedDevices()
 
 If you already know the name of the device you want to connect to and it's paired, you can iterate through the list to find it.
 ```C#
-        List<DeviceSignature> pairedDevices = mySingularityManager.GetPairedDevices();
-        DeviceSignature myDevice;
+List<DeviceSignature> pairedDevices = mySingularityManager.GetPairedDevices();
+DeviceSignature myDevice;
 
-        //If you are looking for a device with a specific name (in this case exampleDeviceName):
-        for (int i = 0; i < pairedDevices.Count; i++)
-        {
-            if (pairedDevices[i].name == "exampleDeviceName")
-            {
-                myDevice = pairedDevices[i];
-                break;
-            }
-        }
+//If you are looking for a device with a specific name (in this case exampleDeviceName):
+for (int i = 0; i < pairedDevices.Count; i++)
+{
+    if (pairedDevices[i].name == "exampleDeviceName")
+    {
+        myDevice = pairedDevices[i];
+        break;
+    }
+}
 
-        if (!myDevice.Equals(default(DeviceSignature)))
-        {
-            //Do stuff to connect to the device here
-        }
+if (!myDevice.Equals(default(DeviceSignature)))
+{
+    //Do stuff to connect to the device here
+}
 ```
 
 ***
@@ -137,3 +137,41 @@ If the connection succeeds, the manager will invoke the `onConnected()` UnityEve
 ## Making your script respond to events from the SingularityManager
 
 This [`SingularityManager` Component](https://github.com/VRatMIT/TheSingularity-Unity/wiki/SingularityManager-Component) has three UnityEvents that you can connect to corresponding methods in your own Unity scripts, for `onConnected()`, `onMessageRecieved(string message)`, and `onError(string errorMessage)`.
+
+Make a public method to be called in your script for each of the events, with the same arguments.
+
+```C#
+//KEEP IN MIND IF YOU ARE USING THIS WITH AN ANDROID DEVICE YOU WON'T BE ABLE TO READ LOGS FROM UNITY.
+//You'll have to read the logcat logs through USB debugging. Or just display your messages on a GUI instead of Debug.Log.
+public void onConnected()
+{
+    Debug.Log("Connected to device!");
+}
+
+public void onMessageRecieved(string message)
+{
+    Debug.Log("Message recieved from device: " + message);
+}
+
+public void onError(string errorMessage)
+{
+    Debug.LogError("Error with Singularity: " + errorMessage);
+}
+```
+
+<details>
+<summary> Now in the SingularityManager, connect the methods to their corresponding events by clicking the plus icon under the event, dragging your gameObject with the script into the slot, and then select the correct method. </summary>
+<br>
+
+![](https://media.discordapp.net/attachments/1014992969494974607/1061052816183005264/image.png)
+![](https://media.discordapp.net/attachments/1014992969494974607/1061053117346619462/image.png)
+</details>
+
+<details>
+<summary> For onMessageRecieved() and onError() which have a string parameter, make sure you select the <b>dynamic parameter</b> version of the method instead of the static parameter one. </summary>
+<br>
+
+![](https://media.discordapp.net/attachments/1014992969494974607/1061053497535111168/image.png)
+</details>
+
+ 
