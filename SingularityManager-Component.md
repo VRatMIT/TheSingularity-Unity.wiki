@@ -15,7 +15,7 @@ You can connect these UnityEvents to call methods in your own scripts through th
 
 ## Public Methods
 
-The `SingularityManager` has X public methods:
+The `SingularityManager` has these public methods:
 * `public List<DeviceSignature> GetPairedDevices()`
 * `public void ConnectToDevice(DeviceSignature sig)`
 * `public void sendMessage(string message, DeviceSignature sig)`
