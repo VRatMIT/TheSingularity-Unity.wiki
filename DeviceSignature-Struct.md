@@ -17,6 +17,23 @@ The struct has two fields, `mac`, and `name`.
 `name`: A string representing the name of the Bluetooth device.  
 `mac`: A string representing the MAC address of the Bluetooth device.   
 
+The easiest way to obtain a valid DeviceSignature is to get a list of them by calling `GetPairedDevices` on a [`SingularityManager`](https://github.com/VRatMIT/TheSingularity-Unity/wiki/SingularityManager-Component).
+
+```C#
+List<DeviceSignature> pairedDevices = mySingularityManager.GetPairedDevices()
+DeviceSignature myDevice = pairedDevices[0]; //if you just wanted the first device
+
+//If you are looking for a device with a specific name (in this case exampleDeviceName):
+for (int i = 0; i < pairedDevices.Count;, i++){
+    if (pairedDevices[i].name = "exampleDeviceName"){
+        myDevice = pairedDevices[i];
+        break;
+    }
+}
+
+```
+
+
 Example usage:  
 Let's say you have a `DeviceSignature` called `myDevice` that you got from running `GetPairedDevices` on a singularity manager called `mySingularityManager`.
 
