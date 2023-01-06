@@ -184,6 +184,8 @@ Once you're connected to the device, sending messages/data over Bluetooth to the
 mySingularityManager.sendMessage("Hello, world!", myDevice);
 ```
 
+***
+
 ## Disconnect from the device
 This is good to do when you're done with the device. You can call `DisconnectDevice` to disconnect just one, or `DisconnectAll` to disconnect all of them.
 
