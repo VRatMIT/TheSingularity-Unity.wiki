@@ -1,7 +1,7 @@
 # Quick Start with The Singularity:
 Here's how to get started with developing using the singularity!
 
-**These steps are dropdowns that contain images. Just click the little triangle on the left.**
+**These steps are dropdowns that contain images. Just click the little triangles on the left.**
 
 ***
 
@@ -50,8 +50,6 @@ Here's how to get started with developing using the singularity!
 ![](https://media.discordapp.net/attachments/1014992969494974607/1061019173972623440/image.png)  
 ![](https://media.discordapp.net/attachments/1014992969494974607/1061025395442470973/image.png)  
 </details>
-  
-This [`SingularityManager` Component](https://github.com/VRatMIT/TheSingularity-Unity/wiki/SingularityManager-Component) has three UnityEvents that you can connect to corresponding methods in your own Unity scripts, for `onConnected()`, `onMessageRecieved(string message)`, and `onError(string errorMessage)`.
 
 ***
 ## Referencing the SingularityManager from your script
@@ -74,13 +72,13 @@ This [`SingularityManager` Component](https://github.com/VRatMIT/TheSingularity-
 
 Now, under the class definition for your MonoBehavior script, add the line:
 ```C#
-    using Sngty;
+using Sngty;
 ```
 At the top of your file, to use the `Sngty` (singularity) namespace. Alternatively you can use `Syngty.SingularityManager` etc if you don't want to conflict with another namespace.
 
 In the class definition for your script, add the line
 ```C#
-    public SingularityManager mySingularityManager;
+public SingularityManager mySingularityManager;
 ```
 
 <details>
@@ -93,3 +91,49 @@ In the class definition for your script, add the line
 Now to call the methods of the SingularityManager, you just have to reference that `mySingularityManager` variable that you declared. (Or call it whatever you want, I'm not your boss.)   
 [See the reference page for the `SingularityManager` component to look at what its methods are if you'd like.](https://github.com/VRatMIT/TheSingularity-Unity/wiki/SingularityManager-Component)
 
+***
+
+## Finding a paired device to connect to
+
+Before connecting to a device, we have to know what device we want to connect to, via it's [`DeviceSignature`](https://github.com/VRatMIT/TheSingularity-Unity/wiki/DeviceSignature-Struct). 
+
+First, in your `Start()` method, get all the paired devices.
+```C#
+List<DeviceSignature> pairedDevices = mySingularityManager.GetPairedDevices()
+```
+
+If you already know the name of the device you want to connect to and it's paired, you can iterate through the list to find it.
+```C#
+        List<DeviceSignature> pairedDevices = mySingularityManager.GetPairedDevices();
+        DeviceSignature myDevice;
+
+        //If you are looking for a device with a specific name (in this case exampleDeviceName):
+        for (int i = 0; i < pairedDevices.Count; i++)
+        {
+            if (pairedDevices[i].name == "exampleDeviceName")
+            {
+                myDevice = pairedDevices[i];
+                break;
+            }
+        }
+
+        if (!myDevice.Equals(default(DeviceSignature)))
+        {
+            //Do stuff to connect to the device here
+        }
+```
+
+***
+
+## Connecting to a found device
+Once you have the [`DeviceSignature`](https://github.com/VRatMIT/TheSingularity-Unity/wiki/DeviceSignature-Struct) for the device you want to connect to, attempting the connection is as easy as calling:
+```C#
+mySingularityManager.ConnectToDevice(myDevice);
+```
+If the connection succeeds, the manager will invoke the `onConnected()` UnityEvent. If it fails, it will invoke the `onError(string errorMessage)` event.
+
+***
+
+## Making your script respond to events from the SingularityManager
+
+This [`SingularityManager` Component](https://github.com/VRatMIT/TheSingularity-Unity/wiki/SingularityManager-Component) has three UnityEvents that you can connect to corresponding methods in your own Unity scripts, for `onConnected()`, `onMessageRecieved(string message)`, and `onError(string errorMessage)`.
