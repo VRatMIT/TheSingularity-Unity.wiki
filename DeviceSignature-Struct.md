@@ -14,8 +14,15 @@ public struct DeviceSignature
 
 The struct has two fields, `mac`, and `name`.  
 
-`name`: A string representing the name of the Bluetooth device.  
-`mac`: A string representing the MAC address of the Bluetooth device.   
+***
+
+### `string name`
+A string representing the name of the Bluetooth device.  
+
+### `string mac`
+A string representing the MAC address of the Bluetooth device.   
+
+***
 
 The easiest way to obtain a valid DeviceSignature is to get a list of them by calling `GetPairedDevices` on a [`SingularityManager`](https://github.com/VRatMIT/TheSingularity-Unity/wiki/SingularityManager-Component).
 
