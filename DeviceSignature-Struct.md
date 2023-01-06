@@ -27,12 +27,14 @@ A string representing the MAC address of the Bluetooth device.
 The easiest way to obtain a valid DeviceSignature is to get a list of them by calling `GetPairedDevices` on a [`SingularityManager`](https://github.com/VRatMIT/TheSingularity-Unity/wiki/SingularityManager-Component).
 
 ```C#
-List<DeviceSignature> pairedDevices = mySingularityManager.GetPairedDevices()
+List<DeviceSignature> pairedDevices = mySingularityManager.GetPairedDevices();
 DeviceSignature myDevice = pairedDevices[0]; //if you just wanted the first device
 
 //If you are looking for a device with a specific name (in this case exampleDeviceName):
-for (int i = 0; i < pairedDevices.Count;, i++){
-    if (pairedDevices[i].name = "exampleDeviceName"){
+for (int i = 0; i < pairedDevices.Count; i++)
+{
+    if (pairedDevices[i].name == "exampleDeviceName")
+    {
         myDevice = pairedDevices[i];
         break;
     }
