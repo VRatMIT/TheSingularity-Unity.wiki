@@ -174,4 +174,12 @@ public void onError(string errorMessage)
 ![](https://media.discordapp.net/attachments/1014992969494974607/1061053497535111168/image.png)
 </details>
 
- 
+***
+
+## Sending a message over Bluetooth from the VR headset to your device
+Once you're connected to the device, sending messages/data over Bluetooth to the device is easy! Just call the `sendMessage(string message, DeviceSignature sig)` method of the `SingularityManager`.
+
+```C#
+//Make sure you're connected to the device before you do this or it won't work
+mySingularityManager.sendMessage("Hello, world!", myDevice);
+```
