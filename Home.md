@@ -70,7 +70,7 @@ Here's how to get started with developing using the singularity!
 
 
 
-Now, under the class definition for your MonoBehavior script, add the line:
+Now, at the top of your MonoBehavior script, add the line:
 ```C#
 using Sngty;
 ```
