@@ -99,7 +99,7 @@ Before connecting to a device, we have to know what device we want to connect to
 
 First, in your `Start()` method, get all the paired devices.
 ```C#
-List<DeviceSignature> pairedDevices = mySingularityManager.GetPairedDevices()
+List<DeviceSignature> pairedDevices = mySingularityManager.GetPairedDevices();
 ```
 
 If you already know the name of the device you want to connect to and it's paired, you can iterate through the list to find it.
