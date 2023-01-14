@@ -105,7 +105,7 @@ List<DeviceSignature> pairedDevices = mySingularityManager.GetPairedDevices();
 If you already know the name of the device you want to connect to and it's paired, you can iterate through the list to find it.
 ```C#
 List<DeviceSignature> pairedDevices = mySingularityManager.GetPairedDevices();
-DeviceSignature myDevice;
+DeviceSignature myDevice = new DeviceSignature();
 
 //If you are looking for a device with a specific name (in this case exampleDeviceName):
 for (int i = 0; i < pairedDevices.Count; i++)
