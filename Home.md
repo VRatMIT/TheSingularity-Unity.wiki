@@ -123,6 +123,8 @@ if (!myDevice.Equals(default(DeviceSignature)))
 }
 ```
 
+Note that if the bluetooth device is paired with the Quest headset but the device is not actually available (turned off, out of range, etc.), it can still show up in the `pairedDevices` so verify that the device is actually connected using the `onConnected()` method.
+
 ***
 
 ## Connecting to a found device
