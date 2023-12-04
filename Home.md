@@ -198,8 +198,7 @@ This is good to do when you're done with the device. You can call `DisconnectDev
 mySingularityManager.DisconnectDevice(myDevice);
 //OR
 mySingularityManager.DisconnectAll();
-
-***
+```
 
 ## Debugging tips
 The Singularity requires Bluetooth permissions from Android. The first time you run your app in the headset, you should get a window asking for the permissions. After granting the permissions, you may need to quit and restart your app one or two times until the Bluetooth fully works. If you are still having trouble after restarting the app, verify that your app was granted the necessary permissions using adb: `./adb shell pm dump <package.name> | less` 
