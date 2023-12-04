@@ -110,7 +110,7 @@ DeviceSignature myDevice = new DeviceSignature();
 //If you are looking for a device with a specific name (in this case exampleDeviceName):
 for (int i = 0; i < pairedDevices.Count; i++)
 {
-    if (pairedDevices[i].name == "exampleDeviceName")
+    if ("exampleDeviceName".Equals(pairedDevices[i].name))
     {
         myDevice = pairedDevices[i];
         break;
@@ -123,7 +123,9 @@ if (!myDevice.Equals(default(DeviceSignature)))
 }
 ```
 
-Note that if the bluetooth device is paired with the Quest headset but the device is not actually available (turned off, out of range, etc.), it can still show up in the `pairedDevices` so verify that the device is actually connected using the `onConnected()` method.
+Note that if you want to use `pairedDevices` and `myDevice` outside of the `Start()` method, you should declare it at the class level instead of within the `Start()` method.
+
+Also, if the bluetooth device is paired with the Quest headset but the device is not actually available (turned off, out of range, etc.), it can still show up in `pairedDevices`. You can verify that the device is actually connected using the `onConnected()` method.
 
 ***
 
@@ -196,3 +198,12 @@ This is good to do when you're done with the device. You can call `DisconnectDev
 mySingularityManager.DisconnectDevice(myDevice);
 //OR
 mySingularityManager.DisconnectAll();
+
+***
+
+## Debugging tips
+The Singularity requires Bluetooth permissions from Android. The first time you run your app in the headset, you should get a window asking for the permissions. After granting the permissions, you may need to quit and restart your app one or two times until the Bluetooth fully works. If you are still having trouble after restarting the app, verify that your app was granted the necessary permissions using adb: `./adb shell pm dump <package.name> | less` 
+
+As of Dec. 4, 2023, the Singularity has been tested and verified to work on Unity version 2022.3.9f1 on an M1 Mac using the following Android APIs:
+- min API: 26, target API 31
+- min API: 26, target API 32 
