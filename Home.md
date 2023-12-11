@@ -217,3 +217,7 @@ As of Dec. 4, 2023, the Singularity has been tested and verified to work on Unit
 
 Currently (Dec. 4, 2023), the Singularity only supports classic Bluetooth, not BLE. Support for BLE is planned for the future. Check that the device you are trying to connect to is using classic Bluetooth.
 
+For some reason, the Singularity does not work if Developer Build is on in Unity. If you're having trouble connecting to the devices, try turning Developer Build off.
+
+If you have multiple Bluetooth devices with the same name, make sure your headset is paired to the correct device and the correct device is powered on.
+
