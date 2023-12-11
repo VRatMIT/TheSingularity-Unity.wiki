@@ -7,7 +7,7 @@ Here's how to get started with developing using the singularity!
 
 ## Installation into Unity 
 <details>
-<summary> Head to the <b>releases</b> section of this repo and grab the latest one. </summary>
+<summary> Head to the <b>releases</b> section of this repo and find the latest one. </summary>
 <br>  
 
 Click on [this link](https://github.com/VRatMIT/TheSingularity-Unity/releases) to go to the releases page.
@@ -16,10 +16,12 @@ Or find it on the sidebar of the repository.
 ![](https://media.discordapp.net/attachments/1014992969494974607/1061014019055566948/image.png)  
 </details>
 <details>
-<summary>Download the .unitypackage file from the releases page.</summary>  
+<summary>Download the .unitypackage file from Assets section of the release version you want.</summary>  
 <br>
 
 ![](https://media.discordapp.net/attachments/1014992969494974607/1061014215797776504/image.png) 
+
+You do not need the source code to run the Singularity in Unity.
 </details>
 
 <details>
