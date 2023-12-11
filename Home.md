@@ -201,10 +201,11 @@ mySingularityManager.DisconnectAll();
 ```
 
 ## Debugging tips
-The Singularity requires Bluetooth permissions from Android. The first time you run your app in the headset, you should get a window asking for the permissions. After granting the permissions, you may need to quit and restart your app one or two times until the Bluetooth fully works. If you are still having trouble after restarting the app, verify that your app was granted the necessary permissions using adb: `./adb shell pm dump <package.name> | less`
+The Singularity requires Bluetooth permissions from Android. The first time you run your app in the headset, you should get a window asking for the permissions. After granting the permissions, you may need to quit and restart your app one or two times until the Bluetooth fully works. If you are still having trouble after restarting the app, verify that your app was granted the necessary permissions using adb: `./adb shell pm dump <package.name> | less` and verify that Bluetooth is toggled on in your headset settings.
 
 As of Dec. 4, 2023, the Singularity has been tested and verified to work on Unity version 2022.3.9f1 on an M1 Mac using the following Android APIs:
 - min API: 26, target API 31
 - min API: 26, target API 32 
 
-Currently (Dec. 4, 2023), the Singularity only supports classic bluetooth, not BLE. Support for BLE is planned for the future.
+Currently (Dec. 4, 2023), the Singularity only supports classic Bluetooth, not BLE. Support for BLE is planned for the future. Check that the device you are trying to connect to is using classic Bluetooth.
+
