@@ -221,3 +221,5 @@ For some reason, the Singularity does not work if Developer Build is on in Unity
 
 If you have multiple Bluetooth devices with the same name, make sure your headset is paired to the correct device and the correct device is powered on.
 
+There can be a time delay between when ```OnConnected()``` is called and when the bluetooth is actually ready for writing to the device. 
+
