@@ -13,22 +13,23 @@ Here's how to get started with developing using the singularity!
 Click on [this link](https://github.com/VRatMIT/TheSingularity-Unity/releases) to go to the releases page.
 Or find it on the sidebar of the repository.
 
-![](https://media.discordapp.net/attachments/1014992969494974607/1061014019055566948/image.png)  
+![image](https://github.com/user-attachments/assets/2098ffe0-7f45-4900-a6d5-9451e2fe3994)
+
 </details>
 <details>
 <summary>Download the .unitypackage file from Assets section of the release version you want.</summary>  
 <br>
 
-![](https://media.discordapp.net/attachments/1014992969494974607/1061014215797776504/image.png) 
+![image](https://github.com/user-attachments/assets/a96086da-8c02-4ef7-86f2-836a1a585509)
 
-You do not need the source code to run the Singularity in Unity.
+You **do not** need the source code to run the Singularity in Unity.
 </details>
 
 <details>
 <summary> Import the .unitypackage file into your Unity Editor project by going to <b>Assets > Import Package > Custom Package..</b>  </summary>
 <br>
 
-![](https://cdn.discordapp.com/attachments/1014992969494974607/1061003309126799390/image.png)
+![image](https://github.com/user-attachments/assets/919dfbfa-32d9-4be3-9b05-1e746e08fe5d)
 
 Do not try to import the git repository directly into your Unity project.
 
@@ -41,26 +42,134 @@ Do not try to import the git repository directly into your Unity project.
 <summary> Create a new empty GameObject in your Hierarchy.  </summary>
 <br>
 
-![](https://media.discordapp.net/attachments/1014992969494974607/1061018584534503435/image.png)      
+![image](https://github.com/user-attachments/assets/642fa43f-2768-44a3-8c09-f9bd77cfb681)
+
 </details>
 
 <details>
 <summary> Name this GameObject "SingularityManager".   </summary>
 <br>
 
-![](https://media.discordapp.net/attachments/1014992969494974607/1061018860393869422/image.png)  
+![image](https://github.com/user-attachments/assets/0800415c-c5eb-4a68-8896-240462fcad5e)
+
 </details>
 
 <details>
 <summary> Add the "Singularity Manager" component into your SingularityManager GameObject.   </summary>
 <br>
 
-![](https://media.discordapp.net/attachments/1014992969494974607/1061019173972623440/image.png)  
-![](https://media.discordapp.net/attachments/1014992969494974607/1061025395442470973/image.png)  
+![image](https://github.com/user-attachments/assets/b3ce87a8-f185-4366-9813-742250e5503d)
+
 </details>
 
 ***
+
+## Using WiFi Communication
+v0.04 and greater supports wifi communication, which is the communication method to use for MIT Reality Hack 2025, as the ESPs do not support the bluetooth version implemented in Singularity.
+
+<details>
+<summary>WiFi Setup</summary>
+You'll need to find the IP address of the ESP you're using. To do this, you can print out the IP address that has been assigned on the ESP by uploading the following code to it:
+
+```ino
+#include <WiFi.h>
+
+const char* ssid = "SingularityTesting";
+const char* password = "12345678";
+
+WiFiServer server(80);
+int loops = 0;
+void setup() {
+  Serial.begin(115200);
+  
+  // Create Access Point
+  WiFi.softAP(ssid, password);
+  Serial.println("Access Point Started2");
+  Serial.print("IP Address: ");
+  Serial.println(WiFi.softAPIP());
+  
+  server.begin();
+}
+
+
+void loop() {
+  WiFiClient client = server.available();
+}
+```
+
+The IP address to enter into unity will be listed after `IP Address` in the serial monitor after plugging the ESP in.  
+In the Unity script, make sure that Communication Type is set to "Wifi" and add the IP and the port (script defaults it to 80) of the ESP: 
+
+
+![image](https://github.com/user-attachments/assets/cb7bb7a0-ae7e-4fbb-bc79-81f7b93c013a)
+
+You can then set up callbacks in the inspector to be called when certain events happen. These are:
+* On connection
+* On message
+* On error
+
+If you want to call a method on an object in your scene on a certain event, set the callback to "Runtime only", select the object from the list:
+
+![image](https://github.com/user-attachments/assets/a958ed2f-f112-4f20-b82b-ea7f83de705a)
+
+And then select the desired function:
+![image](https://github.com/user-attachments/assets/63dfc8ff-74a4-4bb0-a837-167ce0e9d633)
+
+The following method signatures are assumed:
+* On connection: `void()`
+* On message: `void(string)`
+* On error: `void(string)`
+
+</details>
+
+<details>
+<summary>Sending messages from the ESP</summary>
+The script by default assumes that all messages start with the character `S` and end with `E`. Once a message with these two characters is received, the on message callback is triggered with these two characters removed from the string. Below is a full example of a program that sends two messages from the ESP:
+
+```ino
+#include <WiFi.h>
+
+const char* ssid = "Lucas";
+const char* password = "12345678";
+
+WiFiServer server(80);
+int loops = 0;
+void setup() {
+  Serial.begin(115200);
+  
+  // Create Access Point
+  WiFi.softAP(ssid, password);
+  Serial.println("Access Point Started2");
+  Serial.print("IP Address: ");
+  Serial.println(WiFi.softAPIP());
+  
+  server.begin();
+}
+
+
+void loop() {
+  WiFiClient client = server.available();
+  loops++;
+  
+  if (client) {
+    Serial.println("Client connected!");  // Add this
+    while (client.connected()) {
+      client.println("SHello World1E " + String(loops));
+      client.println("SHello World2E " + String(loops));
+      Serial.println("Printed to client " + String(loops));
+      delay(100);
+    }
+    Serial.println("Client disconnected");  // Add this
+    client.stop();
+  }
+}
+```
+</details>
+
+
 ## Referencing the SingularityManager from your script
+**NOTE THAT THIS SECTION AND BELOW ARE NOT REQUIRED FOR MIT REALITY HACK 2025**.
+
 <details>
 <summary> Create a new empty GameObject in your hierarchy to put the script in. I'm going to call mine ExampleCommunicator. </summary>
 <br>
