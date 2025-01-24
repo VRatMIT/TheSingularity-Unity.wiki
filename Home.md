@@ -166,6 +166,54 @@ void loop() {
 ```
 </details>
 
+<details>
+<summary>Recieving messages from the ESP</summary>
+Arduino side:
+
+```ino
+#include <WiFi.h>
+
+const char* ssid = "Dan";
+const char* password = "12345678";
+
+WiFiServer server(80);
+int loops = 0;
+void setup() {
+  Serial.begin(115200);
+  
+  // Create Access Point
+  WiFi.softAP(ssid, password);
+  Serial.println("Access Point Started2");
+  Serial.print("IP Address: ");
+  Serial.println(WiFi.softAPIP());
+  
+  server.begin();
+}
+
+
+void loop() {
+  WiFiClient client = server.available();
+  loops++;
+  
+  if (client) {
+    Serial.println("Client connected!");
+    
+    char buffer[1024];
+
+    while (client.connected()) {
+      String packet = client.readStringUntil('\n');
+
+      client.println("SHello World1E " + String(loops));
+      client.println("SHello World2E " + String(loops));
+      Serial.println("Printed to client " + packet);
+      delay(100);
+    }
+    Serial.println("Client disconnected");
+    client.stop();
+  }
+}
+```
+</details>
 
 ## Referencing the SingularityManager from your script
 **NOTE THAT THIS SECTION AND BELOW ARE NOT REQUIRED FOR MIT REALITY HACK 2025**.
